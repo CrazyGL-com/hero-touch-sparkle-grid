@@ -1,0 +1,259 @@
+{
+	"name": "Touch Sparkle Grid",
+	"slug": "touch-sparkle-grid",
+	"version": 1,
+	"description": "A dark perspective grid floor receding into the distance. Pointer movement emits glowing magenta-pink and cyan sparkle particles that drift, fade, and die \u2014 a soft halo glows where the cursor rests.",
+	"dependencies": [],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"interactive",
+		"particles",
+		"grid",
+		"perspective",
+		"sparkles",
+		"pointer",
+		"additive",
+		"premium"
+	],
+	"category": "Premium",
+	"featured": true,
+	"dateCreated": 1781913600000,
+	"poster": "/images/heroes/touch-sparkle-grid.png",
+	"install": {
+		"package": "@crazygl/hero-touch-sparkle-grid"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1180,
+		"managedHeight": true,
+		"defaultHeight": 720,
+		"styleInheritance": "none",
+		"usesCanvas": true,
+		"usesWebGL": true,
+		"pointerTracking": true,
+		"resizeTracking": true,
+		"scrollTracking": false,
+		"interactive": true,
+		"supportsTransparency": true,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"pointer",
+			"none"
+		],
+		"interactivity": "pointer"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "contentType",
+						"label": "Content Type",
+						"type": "select",
+						"default": "heading",
+						"options": [
+							{
+								"label": "Heading",
+								"value": "heading"
+							},
+							{
+								"label": "Two Columns",
+								"value": "two-columns"
+							},
+							{
+								"label": "Custom",
+								"value": "custom"
+							}
+						]
+					},
+					{
+						"id": "heading",
+						"label": "Heading",
+						"type": "text",
+						"default": "Touch the grid.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "subheading",
+						"label": "Subheading",
+						"type": "textarea",
+						"default": "Drag the cursor across the dark floor. Sparks of magenta and cyan trail your touch, drift, and fade like firework embers.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "column1",
+						"label": "Column 1",
+						"type": "node",
+						"default": "<h2>Pointer-driven emission</h2><p>Particles emit based on travel distance \u2014 fast drags throw long sparkling tails, slow drags trickle.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "column2",
+						"label": "Column 2",
+						"type": "node",
+						"default": "<h2>Additive embers</h2><p>Each spark drifts outward with a gentle upward buoyancy, fades to zero alpha, and recycles.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "content",
+						"label": "Content",
+						"type": "node",
+						"default": "<h1>Touch the grid.</h1>",
+						"showWhen": {
+							"contentType": "custom"
+						}
+					}
+				]
+			},
+			{
+				"label": "Grid",
+				"fields": [
+					{
+						"id": "gridColor",
+						"label": "Grid colour",
+						"type": "color",
+						"default": "#2a4a6a",
+						"description": "Hue of the perspective grid lines. Cool blues read as digital floor; warm tones lean retro."
+					},
+					{
+						"id": "gridSpacing",
+						"label": "Grid spacing",
+						"type": "slider",
+						"default": 0.18,
+						"min": 0.05,
+						"max": 0.4,
+						"step": 0.005,
+						"description": "Distance between grid lines in floor-space units. Smaller = denser mesh."
+					},
+					{
+						"id": "perspectiveDepth",
+						"label": "Perspective depth",
+						"type": "slider",
+						"default": 1.0,
+						"min": 0.4,
+						"max": 1.6,
+						"step": 0.01,
+						"description": "How far the floor recedes. Larger = deeper vanishing point."
+					},
+					{
+						"id": "horizonFade",
+						"label": "Horizon fade",
+						"type": "slider",
+						"default": 0.85,
+						"min": 0,
+						"max": 1,
+						"step": 0.01,
+						"description": "How aggressively the grid dissolves into the horizon. 0 = grid extends to infinity, 1 = fades quickly into the dark."
+					}
+				]
+			},
+			{
+				"label": "Sparkles",
+				"fields": [
+					{
+						"id": "sparkleSize",
+						"label": "Sparkle size",
+						"type": "slider",
+						"default": 4,
+						"min": 1,
+						"max": 8,
+						"step": 0.1,
+						"unit": "px",
+						"description": "Base point size for each spark in device pixels."
+					},
+					{
+						"id": "sparkleRate",
+						"label": "Sparkle rate",
+						"type": "slider",
+						"default": 2.0,
+						"min": 0.5,
+						"max": 4,
+						"step": 0.05,
+						"description": "Sparks emitted per unit of pointer travel. Higher = denser trail."
+					},
+					{
+						"id": "sparkleLifetime",
+						"label": "Sparkle lifetime",
+						"type": "slider",
+						"default": 1.2,
+						"min": 0.4,
+						"max": 2.5,
+						"step": 0.05,
+						"unit": "s",
+						"description": "How long each spark lives before recycling."
+					},
+					{
+						"id": "colorA",
+						"label": "Sparkle A",
+						"type": "color",
+						"default": "#ff3eb5",
+						"description": "Hot magenta-pink end of the random palette."
+					},
+					{
+						"id": "colorB",
+						"label": "Sparkle B",
+						"type": "color",
+						"default": "#3effff",
+						"description": "Cool cyan end of the random palette."
+					}
+				]
+			},
+			{
+				"label": "Halo",
+				"fields": [
+					{
+						"id": "haloRadius",
+						"label": "Halo radius",
+						"type": "slider",
+						"default": 0.35,
+						"min": 0,
+						"max": 1,
+						"step": 0.005,
+						"description": "Size of the soft glow that follows the pointer."
+					},
+					{
+						"id": "haloIntensity",
+						"label": "Halo intensity",
+						"type": "slider",
+						"default": 1.2,
+						"min": 0,
+						"max": 3,
+						"step": 0.02,
+						"description": "Brightness of the pointer halo. 0 removes it entirely."
+					}
+				]
+			},
+			{
+				"label": "Backdrop",
+				"fields": [
+					{
+						"id": "transparent",
+						"label": "Transparent background",
+						"type": "toggle",
+						"default": false
+					},
+					{
+						"id": "backgroundColor",
+						"label": "Background",
+						"type": "color",
+						"default": "#02020a",
+						"showWhen": {
+							"transparent": false
+						},
+						"description": "Backdrop colour behind the grid. Near-black sells the depth."
+					}
+				]
+			}
+		]
+	}
+}

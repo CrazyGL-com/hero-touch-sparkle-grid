@@ -1,0 +1,66 @@
+{
+	"name": "@crazygl/hero-touch-sparkle-grid",
+	"version": "0.1.1",
+	"description": "Touch Sparkle Grid — A dark perspective grid floor receding into the distance. Pointer movement emits glowing magenta-pink and cyan sparkle particles that drift, fade, and die — a soft halo glows where the cursor rests. A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
+	"type": "module",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./metadata.json": "./metadata.json",
+		"./style.css": "./style.css"
+	},
+	"files": [
+		"dist",
+		"metadata.json",
+		"style.css",
+		"LICENSE"
+	],
+	"dependencies": {
+		"@crazygl/core": "^0.1.1"
+	},
+	"peerDependencies": {
+		"react": ">=18",
+		"react-dom": ">=18"
+	},
+	"license": "Apache-2.0",
+	"author": "ybouane",
+	"homepage": "https://crazygl.com/hero/touch-sparkle-grid",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/crazygl-com/hero-touch-sparkle-grid.git"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"keywords": [
+		"interactive",
+		"particles",
+		"grid",
+		"perspective",
+		"sparkles",
+		"pointer",
+		"additive",
+		"premium",
+		"touch-sparkle-grid",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"webgl",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"frontend",
+		"component",
+		"canvas",
+		"three"
+	],
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-touch-sparkle-grid/issues"
+	}
+}
